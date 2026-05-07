@@ -1,0 +1,89 @@
+# GeoPolitics Sentinel 🌍🛰️
+
+**GeoPolitics Sentinel** is an automated, AI-powered news aggregator and analyst specifically designed for **UPSC aspirants** and students of International Relations. 
+
+It automatically crawls the web for geopolitical developments, summarizes long-form content using cutting-edge AI, and delivers a structured daily brief directly to your email inbox every morning at 7:00 AM.
+
+## 🚀 Key Features
+
+- **Multi-Source Ingestion**:
+  - **YouTube Integration**: Fetches the latest video insights from **Study IQ IAS** and other relevant channels.
+  - **RSS Feed Crawler**: Automatically monitors sources like **Indian Express** and the **Observer Research Foundation (ORF)**.
+  - **Local Newspaper Processing**: Supports manual ingestion of **The Hindu** newspaper. Just drop the daily PDF or Text file into the `data/the_hindu/` folder, and the AI will read and summarize it for you.
+- **AI-Powered Intelligence**:
+  - Uses **Google Gemini 2.5 Flash** for high-speed, deep-context summarization.
+  - Automatically categorizes news into UPSC-relevant topics (International Relations, Economy, Sci-Tech, etc.).
+  - Assigns strategic tags (e.g., `#Geopolitics`, `#ConstitutionalLaw`) for quick scanning.
+- **Automated Delivery**:
+  - Built-in **Cron Scheduling** (7:00 AM daily).
+  - Premium email formatting via **Resend API**.
+- **Privacy Focused**: No database required; it runs locally and relies on a stateless 24-hour window.
+
+## 🛠️ Tech Stack
+
+- **Runtime**: Node.js
+- **Intelligence**: Google Gemini AI (`@google/genai`)
+- **Data Parsing**: `rss-parser`, `pdf-parse`, `googleapis`
+- **Email Service**: Resend SDK
+- **Automation**: `node-cron`
+- **Process Management**: `dotenv`, `pm2` (recommended)
+
+## ⚙️ Setup Instructions
+
+1. **Clone the Repository**:
+   ```bash
+   cd ai-news
+   ```
+
+2. **Install Dependencies**:
+   ```bash
+   npm install
+   ```
+
+3. **Configure Environment Variables**:
+   Create a `.env` file in the root directory (using `.env.example` as a template) and add your API keys:
+   ```env
+   YOUTUBE_API_KEY=your_key
+   GEMINI_API_KEY=your_key
+   RESEND_API_KEY=your_key
+   RECIPIENT_EMAIL=your_email@gmail.com
+   ```
+
+4. **Add Daily Newspaper**:
+   Drop your daily newspaper PDF into `data/the_hindu/` before the scheduled run time.
+
+## 🏃 Usage
+
+### Manual/Development Run
+To fetch news and send an email immediately:
+```bash
+npm run dev
+```
+
+### Start Scheduled Service
+To start the daily 7:00 AM scheduler (keep the terminal open):
+```bash
+npm start
+```
+
+### Run in Background (Permanent)
+To keep the service running even if you close your terminal or work on other projects:
+```bash
+# Install PM2 globally
+npm install -g pm2
+
+# Start the service
+pm2 start src/index.js --name "geopolitics-sentinel"
+
+# Ensure it starts on system reboot (optional)
+pm2 save
+```
+
+## 📬 Future Roadmap
+- [ ] Daily Podcast Generation (Audio brief)
+- [ ] AI-Generated UPSC Prelims MCQs based on daily news
+- [ ] Telegram Bot integration for interactive queries
+- [ ] Mind-map generation for complex geopolitical connections
+
+---
+*Created with ❤️ for UPSC Aspirants.*
