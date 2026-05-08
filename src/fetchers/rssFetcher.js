@@ -3,8 +3,8 @@ const parser = new Parser();
 
 const RSS_FEEDS = [
   { name: 'Indian Express', url: 'https://indianexpress.com/feed/' },
-  // Observer Research Foundation RSS
-  { name: 'Observer Research Foundation', url: 'https://www.orfonline.org/rss/' },
+  { name: 'The Wire', url: 'https://thewire.in/rss' },
+  { name: 'BBC World News', url: 'https://feeds.bbci.co.uk/news/world/rss.xml' },
   // Add more feeds here
 ];
 

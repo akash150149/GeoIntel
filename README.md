@@ -10,13 +10,16 @@ It automatically crawls the web for geopolitical developments, summarizes long-f
   - **YouTube Integration**: Fetches the latest video insights from **Study IQ IAS** and other relevant channels.
   - **RSS Feed Crawler**: Automatically monitors sources like **Indian Express** and the **Observer Research Foundation (ORF)**.
   - **Local Newspaper Processing**: Supports manual ingestion of **The Hindu** newspaper. Just drop the daily PDF or Text file into the `data/the_hindu/` folder, and the AI will read and summarize it for you.
+- **🗺️ AI-Generated Geopolitical Mind Maps**:
+  - After reading all the news, Gemini generates a **Mermaid.js diagram** mapping how the day's events are interconnected (cause, effect, global ripple).
+  - The diagram is automatically converted to a **real image** using the [mermaid.ink](https://mermaid.ink) service and embedded directly inside your email.
 - **AI-Powered Intelligence**:
   - Uses **Google Gemini 2.5 Flash** for high-speed, deep-context summarization.
   - Automatically categorizes news into UPSC-relevant topics (International Relations, Economy, Sci-Tech, etc.).
   - Assigns strategic tags (e.g., `#Geopolitics`, `#ConstitutionalLaw`) for quick scanning.
 - **Automated Delivery**:
   - Built-in **Cron Scheduling** (7:00 AM daily).
-  - Premium email formatting via **Resend API**.
+  - Premium styled HTML email template via **Resend API**.
 - **Privacy Focused**: No database required; it runs locally and relies on a stateless 24-hour window.
 
 ## 🛠️ Tech Stack
@@ -83,7 +86,7 @@ pm2 save
 - [ ] Daily Podcast Generation (Audio brief)
 - [ ] AI-Generated UPSC Prelims MCQs based on daily news
 - [ ] Telegram Bot integration for interactive queries
-- [ ] Mind-map generation for complex geopolitical connections
+- [x] ~~Mind-map generation for complex geopolitical connections~~ ✅ Implemented
 
 ---
 *Created with ❤️ for UPSC Aspirants.*

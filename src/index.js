@@ -3,33 +3,40 @@ const { fetchRSS } = require('./fetchers/rssFetcher');
 const { fetchYouTubeVideos } = require('./fetchers/youtubeFetcher');
 const { fetchLocalFiles } = require('./fetchers/localFileFetcher');
 const { summarizeNews } = require('./summarizer/aiSummarizer');
+const { generateMindMapImage } = require('./mindmap/mindmapGenerator');
 const { sendEmail } = require('./mailer/emailSender');
 require('dotenv').config();
 
 async function runPipeline() {
-  console.log('--- Starting Daily UPSC News Aggregation Pipeline ---');
-  
+  console.log('--- Starting Daily GeoPolitics Sentinel Pipeline ---');
+
   try {
-    // 1. Ingest Data (run concurrently)
+    // 1. Ingest Data (run concurrently for speed)
     const [rssData, youtubeData, localData] = await Promise.all([
       fetchRSS(),
       fetchYouTubeVideos(),
       fetchLocalFiles()
     ]);
 
-    // Combine all data
+    // Combine all data sources
     const allData = [...rssData, ...youtubeData, ...localData];
-    
+
     if (allData.length === 0) {
-      console.log('No new data found today.');
+      console.log('No new data found today. Skipping email.');
       return;
     }
 
-    // 2. AI Summarization
-    const htmlSummary = await summarizeNews(allData);
+    // 2. AI Summarization — now returns both HTML summary AND mermaid diagram code
+    const { htmlOutput, mermaidCode } = await summarizeNews(allData);
 
-    // 3. Email Delivery
-    await sendEmail(htmlSummary);
+    // 3. Mind Map Generation — convert Mermaid syntax to a real image URL
+    let mindMapImageUrl = null;
+    if (mermaidCode) {
+      mindMapImageUrl = await generateMindMapImage(mermaidCode);
+    }
+
+    // 4. Email Delivery — send the rich newsletter with embedded mind map
+    await sendEmail(htmlOutput, mindMapImageUrl);
 
     console.log('--- Pipeline Completed Successfully ---');
   } catch (error) {
@@ -37,16 +44,16 @@ async function runPipeline() {
   }
 }
 
-// Check if running directly or via cron
+// Check if running directly (manual test) or via scheduled cron
 const isManualRun = process.argv.includes('--run');
 
 if (isManualRun) {
-  // Run immediately
+  // Run immediately for testing
   runPipeline();
 } else {
   // Schedule to run every day at 7:00 AM
-  // Format: "minute hour dayOfMonth month dayOfWeek"
-  console.log('Cron job scheduled: Script will run daily at 7:00 AM.');
+  // Format: "minute hour * * *"
+  console.log('⏰ GeoPolitics Sentinel is live. Script will run daily at 7:00 AM.');
   cron.schedule('0 7 * * *', () => {
     runPipeline();
   });
