@@ -5,6 +5,7 @@ const { fetchLocalFiles } = require('./fetchers/localFileFetcher');
 const { summarizeNews } = require('./summarizer/aiSummarizer');
 const { generateMindMapImage } = require('./mindmap/mindmapGenerator');
 const { sendEmail } = require('./mailer/emailSender');
+const { archiveDailyBrief } = require('./archiver');
 require('dotenv').config();
 
 async function runPipeline() {
@@ -34,6 +35,9 @@ async function runPipeline() {
     if (mermaidCode) {
       mindMapImageUrl = await generateMindMapImage(mermaidCode);
     }
+
+    // Archive the daily brief to SQLite database
+    await archiveDailyBrief({ htmlOutput, mermaidCode, mindMapImageUrl });
 
     // 4. Email Delivery — send the rich newsletter with embedded mind map
     await sendEmail(htmlOutput, mindMapImageUrl);

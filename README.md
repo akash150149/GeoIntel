@@ -20,7 +20,8 @@ It automatically crawls the web for geopolitical developments, summarizes long-f
 - **Automated Delivery**:
   - Built-in **Cron Scheduling** (7:00 AM daily).
   - Premium styled HTML email template via **Resend API**.
-- **Privacy Focused**: No database required; it runs locally and relies on a stateless 24-hour window.
+- **Stateful Archiving & Dashboard**: Saves daily briefings locally as JSON and provides a stunning Express.js web dashboard to browse, search, and review past insights.
+- **Privacy Focused**: No external database required; it runs completely locally.
 
 ## 🛠️ Tech Stack
 
@@ -68,6 +69,13 @@ To start the daily 7:00 AM scheduler (keep the terminal open):
 ```bash
 npm start
 ```
+
+### 📊 Local Web Dashboard
+To view your historical archives in a beautiful UI, start the web dashboard:
+```bash
+npm run dashboard
+```
+Then visit `http://localhost:3000` in your browser.
 
 ### Run in Background (Permanent)
 To keep the service running even if you close your terminal or work on other projects:
