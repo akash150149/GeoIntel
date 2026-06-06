@@ -51,6 +51,8 @@ It automatically crawls the web for geopolitical developments, summarizes long-f
    GEMINI_API_KEY=your_key
    RESEND_API_KEY=your_key
    RECIPIENT_EMAIL=your_email@gmail.com
+   TELEGRAM_BOT_TOKEN=your_telegram_bot_token_here
+   ALLOWED_TELEGRAM_USERS=your_telegram_user_id_here
    ```
 
 4. **Add Daily Newspaper**:
@@ -77,6 +79,12 @@ npm run dashboard
 ```
 Then visit `http://localhost:3000` in your browser.
 
+### 🤖 Telegram Bot
+To run the interactive Telegram Bot as a separate process:
+```bash
+npm run bot
+```
+
 ### Run in Background (Permanent)
 To keep the service running even if you close your terminal or work on other projects:
 ```bash
@@ -86,6 +94,9 @@ npm install -g pm2
 # Start the service
 pm2 start src/index.js --name "geopolitics-sentinel"
 
+# Start the Telegram Bot
+pm2 start src/telegram/bot.js --name "geopolitics-bot"
+
 # Ensure it starts on system reboot (optional)
 pm2 save
 ```
@@ -93,7 +104,7 @@ pm2 save
 ## 📬 Future Roadmap
 - [ ] Daily Podcast Generation (Audio brief)
 - [ ] AI-Generated UPSC Prelims MCQs based on daily news
-- [ ] Telegram Bot integration for interactive queries
+- [x] ~~Telegram Bot integration for interactive queries~~ ✅ Implemented
 - [x] ~~Mind-map generation for complex geopolitical connections~~ ✅ Implemented
 
 ---
